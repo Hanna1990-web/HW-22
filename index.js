@@ -107,29 +107,29 @@ const employees = [
   },
 ];
 
-const allAdults = employees.every((employee) => employee.age > 20);
+const allAdults = employees.every(({ age }) => age > 20);
 console.log(allAdults);
 
-const highSalary = employees.some((employee) => employee.salary > 4000);
+const highSalary = employees.some(({ salary }) => salary > 4000);
 console.log(highSalary);
 
-const hasSkills = employees.every((employee) => employee.skills.length > 0);
+const hasSkills = employees.every(({ skills }) => skills.length > 0);
 console.log(hasSkills);
 
 const inactiveEmployee = employees.some(
-  (employee) => !employee.isActive && employee.experience > 5,
+  ({ isActive, experience }) => !isActive && experience > 5,
 );
 console.log(inactiveEmployee);
 
 //Завдання 2//
 
-const allSkills = employees.flatMap((item) => item.skills);
+const allSkills = employees.flatMap(({ skills }) => skills);
 console.log(allSkills);
 
-const allProjects = employees.flatMap((item) => item.projects);
+const allProjects = employees.flatMap(({ projects }) => projects);
 console.log(allProjects);
 
-const allHobbies = employees.flatMap((item) => item.hobbies);
+const allHobbies = employees.flatMap(({ hobbies }) => hobbies);
 console.log(allHobbies);
 
 const uniqueHobbies = allHobbies.filter((item, index) => {
@@ -138,11 +138,11 @@ const uniqueHobbies = allHobbies.filter((item, index) => {
 console.log(uniqueHobbies);
 
 const nameAndSkills = employees.map(
-  (item) => `${item.name}: ${item.skills.join(", ")}`,
+  ({ name, skills }) => `${name}: ${skills.join(", ")}`,
 );
 console.log(nameAndSkills);
 
-const nestedSkills = employees.map((item) => item.skills);
+const nestedSkills = employees.map(({ skills }) => skills);
 console.log(nestedSkills);
 
 const flatSkills = nestedSkills.flat();
@@ -150,60 +150,69 @@ console.log(flatSkills);
 
 //Завдання 3//
 
-const salaryIndex = employees.findIndex((item) => item.salary > 3500);
+const salaryIndex = employees.findIndex(({ salary }) => salary > 3500);
 console.log(salaryIndex);
 
-const inactiveIndex = employees.findIndex((item) => !item.isActive);
+const inactiveIndex = employees.findIndex(({ isActive }) => !isActive);
 console.log(inactiveIndex);
 
-const designIndex = employees.findIndex((item) => item.department === "Design");
+const designIndex = employees.findIndex(
+  ({ department }) => department === "Design",
+);
 console.log(designIndex);
 
 //Завдання 4//
 
-const sortedByAge = employees.toSorted((a, b) => a.age - b.age);
+const sortedByAge = employees.toSorted(
+  ({ age: ageA }, { age: ageB }) => ageA - ageB,
+);
 console.log(sortedByAge);
 
-const sortedBySalary = employees.toSorted((a, b) => b.salary - a.salary);
+const sortedBySalary = employees.toSorted(
+  ({ salary: salaryA }, { salary: salaryB }) => salaryB - salaryA,
+);
 console.log(sortedBySalary);
 
-const sortedByName = employees.toSorted((a, b) => a.name.localeCompare(b.name));
+const sortedByName = employees.toSorted(({ name: nameA }, { name: nameB }) =>
+  nameA.localeCompare(nameB),
+);
 console.log(sortedByName);
 
 const sortedByExperience = employees.toSorted(
-  (a, b) => a.experience - b.experience,
+  ({ experience: experienceA }, { experience: experienceB }) =>
+    experienceA - experienceB,
 );
 console.log(sortedByExperience);
 
 //Завдання 5//
 
-const totalSalary = employees.reduce((acc, item) => {
-  return acc + item.salary;
+const totalSalary = employees.reduce((acc, { salary }) => {
+  return acc + salary;
 }, 0);
 console.log(totalSalary);
 
-const activeNames = employees.reduce((acc, item) => {
-  if (item.isActive) {
-    acc.push(item.name);
+const activeNames = employees.reduce((acc, { isActive, name }) => {
+  if (isActive) {
+    acc.push(name);
   }
   return acc;
 }, []);
 console.log(activeNames);
 
-const activeSalary = employees.reduce((acc, item) => {
-  if (item.isActive) {
-    acc = acc + item.salary;
+const activeSalary = employees.reduce((acc, { isActive, salary }) => {
+  if (isActive) {
+    acc = acc + salary;
   }
   return acc;
 }, 0);
 console.log(activeSalary);
 
 const groupedByWork = employees.reduce(
-  (acc, item) => {
-    if (item.worksRemotely) {
-      acc.remote.push(item.name);
+  (acc, { worksRemotely, name }) => {
+    if (worksRemotely) {
+      acc.remote.push(name);
     } else {
-      acc.office.push(item.name);
+      acc.office.push(name);
     }
     return acc;
   },
@@ -214,20 +223,20 @@ const groupedByWork = employees.reduce(
 );
 console.log(groupedByWork);
 
-const groupedByDepartment = employees.reduce((acc, item) => {
-  if (!acc[item.department]) {
-    acc[item.department] = [];
+const groupedByDepartment = employees.reduce((acc, { department, name }) => {
+  if (!acc[department]) {
+    acc[department] = [];
   }
-  acc[item.department].push(item.name);
+  acc[department].push(name);
   return acc;
 }, {});
 console.log(groupedByDepartment);
 
-const departmentCount = employees.reduce((acc, item) => {
-  if (!acc[item.department]) {
-    acc[item.department] = 0;
+const departmentCount = employees.reduce((acc, { department }) => {
+  if (!acc[department]) {
+    acc[department] = 0;
   }
-  acc[item.department] += 1;
+  acc[department] += 1;
   return acc;
 }, {});
 console.log(departmentCount);
@@ -235,25 +244,28 @@ console.log(departmentCount);
 //Завдання 6//
 
 const inactiveNames = employees
-  .filter((item) => !item.isActive && item.experience > 3)
-  .map((item) => item.name)
+  .filter(({ isActive }) => !isActive)
+  .map(({ name }) => name)
   .toSorted((a, b) => a.localeCompare(b));
 console.log(inactiveNames);
 
 const developmentNames = employees
-  .filter((item) => item.department === "Development" && item.experience >= 5)
-  .map((item) => item.name)
+  .filter(
+    ({ department, experience }) =>
+      department === "Development" && experience >= 5,
+  )
+  .map(({ name }) => name)
   .toSorted((a, b) => a.localeCompare(b));
 console.log(developmentNames);
 
 const developmentSkills = employees
-  .filter((item) => item.department === "Development")
-  .flatMap((item) => item.skills);
+  .filter(({ department }) => department === "Development")
+  .flatMap(({ skills }) => skills);
 console.log(developmentSkills);
 
 const uniqueProjects = employees
-  .filter((item) => item.isActive)
-  .flatMap((item) => item.projects)
+  .filter(({ isActive }) => isActive)
+  .flatMap(({ projects }) => projects)
   .filter((item, index, array) => {
     return array.indexOf(item) === index;
   });
